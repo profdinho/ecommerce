@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: ecommerce
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 100
+          batch_versioned_data: true
+          order_inserts: true
+          order_updates: true
+    show-sql: true
+    open-in-view: false
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        prefetch: 100
+        acknowledge-mode: auto
+        retry:
+          enabled: false
+        default-requeue-rejected: false
+    template:
+      retry:
+        enabled: true
+        initial-interval: 1s
+        max-attempts: 3
+        max-interval: 30s
+        multiplier: 2
+
+  batch:
+    job:
+      enabled: true
+    jdbc:
+      initialize-schema: always
+    chunk-size: 100
+
+  logging:
+    level:
+      org.springframework: INFO
+      com.ecommerce: DEBUG
